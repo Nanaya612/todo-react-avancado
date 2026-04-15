@@ -1,16 +1,17 @@
-# React + Vite
+To do List com React Avançado 
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Neste projeto foram utilizadas tecnologias como: 
+  -> Hooks e Hooks custumizados para controle de estado, altualização da interface, controle de efeitos colaterais como chamadas de API, manipulação de inputs.
+  -> UseContext para conpartilhamneto de dados entre componentes e organização do estado global da aplicação
 
-Currently, two official plugins are available:
+A aplicação apresenta funções como:
+  -> Login de usuarios para uso compartilhado 
+  -> Funcões de Adicinor e Remover itens da lista 
+  -> Marcar tarefas como concluidas na lista
+  -> Filtrar tarefas entre: Concluidas, Não Concluidas e Todas
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Rodar localmente:
+  -> Clone o Repositorio com: git clone https://github.com/Nanaya612/todo-react-avancado
+  -> Acesse o diretorio do clone com: git cd todo-react-avancado
+  -> instale as dependencias com: npm install
+  -> rode localmente com: npm run dev
