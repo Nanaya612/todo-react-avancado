@@ -1,0 +1,22 @@
+import { useContext } from "react";
+import { useInput } from "./hooks/useInput";
+import { UserContext } from "../context/UserContext";
+
+function Login(){
+    const nomeDeusuario = useInput();
+    const {setUsuario} = useContext(UserContext)
+    const handleLogin = (e) => {
+        e.preventDefault();
+        setUsuario({nome: nomeDeusuario.valor, estaLogado: true})
+    }
+    return (
+        <form onSubmit={handleLogin}>
+            <input type="text"
+            placeholder="Digite o Usuario"
+            value={nomeDeusuario.valor}
+            onChange={nomeDeusuario.onChange}/>
+            <button type="submit">Entrar</button>
+        </form>
+    )
+}
+export default Login
