@@ -23,7 +23,17 @@ function ListasTarefas() {
             }
             return tarefa;
         })
-        setTarefas(novaLista)
+        console.log(novaLista.map(t =>t._id))
+        const tarefaAutualizada = novaLista.find(tarefa => tarefa._id === identidade)
+        delete tarefaAutualizada._id;
+        fetch(API_URL+'/'+identidade,{
+            method: 'PUT',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(tarefaAutualizada)
+        })
+        .then(() => setTarefas(novaLista))
+        .then(console.log(tarefas.map(t =>t._id)))
+        .catch(error => console.error("Erro ao altualizar a tarefa", error))
     }
     
     useEffect(() => {
@@ -77,12 +87,11 @@ function ListasTarefas() {
             <ul>
                 {tarefasFiltradas 
                     .filter(tarefa => tarefa.usuario === usuario.nome)
-                    .map(tarefa => <div key={tarefa._id}>
-                            <li><button onClick={() => alternarConcluir(tarefa._id)}>{tarefa.concluida ? 'desmarcar' : 'Concluir'}</button>
+                    .map(tarefa => 
+                            <li key={tarefa._id}><button onClick={() => alternarConcluir(tarefa._id)}>{tarefa.concluida ? 'desmarcar' : 'Concluir'}</button>
                                 <span className={tarefa.concluida ? 'concluida': ''}>{tarefa.texto}</span>
-                            </li> 
-                            <button onClick={() => handleRemove(tarefa._id)}>Remover</button>
-                        </div>)}
+                                <button onClick={() => handleRemove(tarefa._id)}>Remover</button>
+                            </li>)}
             </ul>
         </>
     )
