@@ -1,9 +1,9 @@
-import { useEffect, useState, useContext } from "react";
+import { useEffect, useState, useContext, useCallback } from "react";
 import { UserContext } from "../context/UserContext";
 import { useInput } from "./hooks/useInput"
 import './Tarefa.css'
 
-const API_URL = "https://crudcrud.com/api/d252aa84fdc244279a101e77d2c7736c/tarefas"
+const API_URL = "https://crudcrud.com/api/37a260c7cc5e4e6fa45177c95def6bb6/tarefas"
 
 function ListasTarefas() {
     const [tarefas, setTarefas] = useState([])
@@ -16,6 +16,9 @@ function ListasTarefas() {
         if (filtro === "nãoConcluida") return !tarefa.concluida;
         return true;
     })
+
+    console.log('executado')
+
     const alternarConcluir = (identidade) => {
         const novaLista = tarefas.map((tarefa) => {
             if (tarefa._id === identidade) {
@@ -23,16 +26,15 @@ function ListasTarefas() {
             }
             return tarefa;
         })
-        console.log(novaLista.map(t =>t._id))
-        const tarefaAutualizada = novaLista.find(tarefa => tarefa._id === identidade)
-        delete tarefaAutualizada._id;
+        const tarefaAtualizada = novaLista.find(tarefa => tarefa._id === identidade)
+        const {_id, ...dadosParaAtualizar} = tarefaAtualizada
+        
         fetch(API_URL+'/'+identidade,{
             method: 'PUT',
             headers: {'Content-Type': 'application/json'},
-            body: JSON.stringify(tarefaAutualizada)
+            body: JSON.stringify(dadosParaAtualizar)
         })
         .then(() => setTarefas(novaLista))
-        .then(console.log(tarefas.map(t =>t._id)))
         .catch(error => console.error("Erro ao altualizar a tarefa", error))
     }
     
@@ -41,6 +43,7 @@ function ListasTarefas() {
         .then(res => res.json())
         .then(dados => setTarefas(dados))
         .catch(error => console.error("Erro de requisição de tarefas", error))
+        console.log("buscou")
     },[])
     const handleSubmit = (e) => {
         e.preventDefault();
@@ -58,7 +61,7 @@ function ListasTarefas() {
         })
         .catch(error => console.error("Erro de requisição de tarefas", error))
     }
-    const handleRemove = (id) => {
+    const handleRemove = useCallback((id) => {
 
          fetch(API_URL+'/'+id, {
             method: 'DELETE'
@@ -69,10 +72,8 @@ function ListasTarefas() {
             }
          })
          .catch(error => console.error("Erro na remoção da tarefa", error)) 
-    }
+    },[])
     
-   
-
     return(
         <>
             <form onSubmit={handleSubmit}>
