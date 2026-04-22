@@ -5,7 +5,6 @@ import { UserContext } from "../context/UserContext";
 function Login(){
     const nomeDeusuario = useInput();
     const {setUsuario} = useContext(UserContext)
-    //console.log('executado')
     const handleLogin = (e) => {
         e.preventDefault();
         if (nomeDeusuario.valor === "") 

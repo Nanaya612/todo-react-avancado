@@ -2,7 +2,8 @@ To do List com React Avançado
 
 Neste projeto foram utilizadas tecnologias como: 
   -> Hooks e Hooks custumizados para controle de estado, altualização da interface, controle de efeitos colaterais como chamadas de API, manipulação de inputs.
-  -> UseContext para conpartilhamneto de dados entre componentes e organização do estado global da aplicação
+  -> UseContext para conpartilhamento de dados entre componentes e organização do estado global da Lista e dos Usuarios
+  -> Memorização para evitar recriação e reexecução desnecessárias de funções melhorando assim a performace
 
 A aplicação apresenta funções como:
   -> Login de usuarios para uso compartilhado 

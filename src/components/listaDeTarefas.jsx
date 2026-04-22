@@ -1,23 +1,22 @@
-import { useEffect, useState, useContext, useCallback } from "react";
+import { useEffect, useState, useContext, useCallback, useMemo } from "react";
 import { UserContext } from "../context/UserContext";
 import { useInput } from "./hooks/useInput"
 import './Tarefa.css'
+import { ListContext } from "../context/ListContext";
 
-const API_URL = "https://crudcrud.com/api/37a260c7cc5e4e6fa45177c95def6bb6/tarefas"
+const API_URL = "https://crudcrud.com/api/fac1e740512a4cb7bf60630b23bd07d0/tarefas"
 
 function ListasTarefas() {
-    const [tarefas, setTarefas] = useState([])
+    const {tarefas, setTarefas} = useContext(ListContext)
     const tarefa = useInput();
     const {usuario} = useContext(UserContext)
     const [filtro, setFiltro] = useState("todas")
-    const tarefasFiltradas = tarefas.filter(tarefa => {
+    const tarefasFiltradas = useMemo(()=> tarefas.filter(tarefa => {
         if (filtro === "todas") return tarefa;
         if (filtro === "concluida") return tarefa.concluida;
         if (filtro === "nãoConcluida") return !tarefa.concluida;
-        return true;
-    })
-
-    console.log('executado')
+        return true
+    }),[filtro, tarefas])
 
     const alternarConcluir = (identidade) => {
         const novaLista = tarefas.map((tarefa) => {
@@ -43,7 +42,6 @@ function ListasTarefas() {
         .then(res => res.json())
         .then(dados => setTarefas(dados))
         .catch(error => console.error("Erro de requisição de tarefas", error))
-        console.log("buscou")
     },[])
     const handleSubmit = (e) => {
         e.preventDefault();
@@ -72,7 +70,7 @@ function ListasTarefas() {
             }
          })
          .catch(error => console.error("Erro na remoção da tarefa", error)) 
-    },[])
+    },[tarefas])
     
     return(
         <>
